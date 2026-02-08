@@ -1,0 +1,10 @@
+{
+  "@@locale": "en",
+  "hello": "Hello",
+  "todoApp": "Todo App",
+  "all": "All",
+  "active": "Active",
+  "completed": "Completed",
+  "addTask": "Add task",
+  "enterTaskName": "Enter task name"
+}

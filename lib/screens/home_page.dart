@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:todo_app/l10n/app_localizations.dart';
+import 'package:todo_app/providers/locale_provider.dart';
 import 'package:todo_app/widgets/todo_tile.dart';
 import '../providers/todo_provider.dart';
 import 'edit_page.dart';
@@ -11,8 +13,7 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen>
-    with SingleTickerProviderStateMixin {
+class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMixin {
   late TabController _tabController;
 
   @override
@@ -34,7 +35,45 @@ class _HomeScreenState extends State<HomeScreen>
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Todo App"),
+        title: Text(AppLocalizations.of(context)!.todoApp),
+        leading: PopupMenuButton<Locale>(
+          icon: Icon(Icons.language),
+          onSelected: (Locale locale){
+            context.read<LocaleProvider>().setLocale(locale);
+          },
+          itemBuilder: (BuildContext context) => [
+            PopupMenuItem(
+              value: Locale('en'),
+              child: Row(
+                children: [
+                  Text('🇬🇧'),
+                  SizedBox(width: 8),
+                  Text('English'),
+                ],
+              ),
+            ),
+            PopupMenuItem(
+              value: Locale('ru'),
+              child: Row(
+                children: [
+                  Text('🇷🇺'),
+                  SizedBox(width: 8),
+                  Text('Русский'),
+                ],
+              ),
+            ),
+            PopupMenuItem(
+              value: Locale('uz'),
+              child: Row(
+                children: [
+                  Text('🇺🇿'),
+                  SizedBox(width: 8),
+                  Text('O\'zbekcha'),
+                ],
+              ),
+            ),
+          ]
+        ),
         actions: [
           IconButton(
             onPressed: () {
@@ -51,21 +90,23 @@ class _HomeScreenState extends State<HomeScreen>
         bottom: TabBar(
           controller: _tabController,
           tabs: [
-            Tab(text: "All"),
-            Tab(text: "Active"),
-            Tab(text: "Completed"),
+            Tab(text: AppLocalizations.of(context)!.all),
+            Tab(text: AppLocalizations.of(context)!.active),
+            Tab(text: AppLocalizations.of(context)!.completed),
           ],
         ),
       ),
 
       floatingActionButton: FloatingActionButton(
+        shape: CircleBorder(),
+        backgroundColor: Colors.lightBlue,
         onPressed: () {
           Navigator.push(
             context,
             MaterialPageRoute(builder: (_) => const EditScreen()),
           );
         },
-        child: const Icon(Icons.add),
+        child: const Icon(Icons.add, color: Colors.white,),
       ),
 
       body: TabBarView(

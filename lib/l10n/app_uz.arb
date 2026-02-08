@@ -1,0 +1,10 @@
+{
+  "@@locale": "uz",
+  "hello": "Salom",
+  "todoApp": "Vazifalar",
+  "all": "Hammasi",
+  "active": "Faol",
+  "completed": "Bajarilgan",
+  "addTask": "Vazifa qo'shish",
+  "enterTaskName": "Vazifa nomini kiriting"
+}

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:todo_app/screens/todo_details_page.dart';
 import '../model/todo_model.dart';
 import '../providers/todo_provider.dart';
 import '../screens/edit_page.dart';
@@ -47,6 +48,14 @@ class TodoTile extends StatelessWidget {
             child: const Icon(Icons.delete, color: Colors.white),
           ),
           child: ListTile(
+            onTap: todo.task.length > 50 ? () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => TodoDetailsScreen(todo: todo),
+                ),
+              );
+            } : null,
             title: Text(
               todo.task,
               maxLines: 2,
